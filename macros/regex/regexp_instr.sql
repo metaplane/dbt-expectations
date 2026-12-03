@@ -21,7 +21,7 @@ regexp_instr({{ source_value }}, '{{ regexp }}', {{ position }}, {{ occurrence }
 {% macro snowflake__regexp_instr(source_value, regexp, position, occurrence, is_raw, flags) %}
 {%- set regexp = "$$" ~ regexp ~ "$$" if is_raw else "'" ~ regexp ~ "'" -%}
 {% if flags %}{{ dbt_expectations._validate_flags(flags, 'cimes') }}{% endif %}
-regexp_instr({{ source_value }}, {{ regexp }}, {{ position }}, {{ occurrence }}, 0, '{{ flags }}')
+regexp_instr(collate({{ source_value }}, ''), {{ regexp }}, {{ position }}, {{ occurrence }}, 0, '{{ flags }}')
 {% endmacro %}
 
 {# BigQuery uses "r" to escape raw strings #}
